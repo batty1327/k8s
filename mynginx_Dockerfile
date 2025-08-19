@@ -1,0 +1,13 @@
+FROM nginx:alpine
+
+# Set working directory
+WORKDIR /usr/share/nginx/html
+
+# Create index.html
+RUN echo "HELLO FROM DOCKER" > index.html
+
+# Expose port 80
+EXPOSE 80
+
+# Define the default command to run when a container is started
+CMD ["nginx", "-g", "daemon off;"]
